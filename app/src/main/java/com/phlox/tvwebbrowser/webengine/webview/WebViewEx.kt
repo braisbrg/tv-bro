@@ -92,7 +92,6 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
     @Suppress("unused")
     private val profileSet = profile?.let { WebViewCompat.setProfile(this, it) }
     private var virtualCursorMode: Boolean = true
-    private var genericInjects: String? = null
     private var webChromeClient_: WebChromeClient
     private var fullscreenViewCallback: WebChromeClient.CustomViewCallback? = null
     private var pickFileCallback: ValueCallback<Array<Uri>>? = null
@@ -524,7 +523,6 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
                     if (errorPage.url == url) showErrorPage(errorPage)
                 }
                 callback.onPageFinished(url)
-                evaluateJavascript(getGenericJSInjects(), null)
                 mediaControls.onPageFinished()
                 elementHiding.onPageFinished()
                 pageZoom.onPageFinished()
@@ -789,16 +787,6 @@ open class WebViewEx(context: Context, val callback: Callback, val jsInterface: 
         SslError.SSL_DATE_INVALID -> context.getString(R.string.ssl_date_invalid)
         SslError.SSL_INVALID -> context.getString(R.string.ssl_invalid)
         else -> ""
-    }
-
-    private fun getGenericJSInjects(): String {
-        var injects = genericInjects
-        if (injects == null) {
-            injects =
-                context.assets.open("generic_injects.js").bufferedReader().use { it.readText() }
-            genericInjects = injects
-        }
-        return injects
     }
 
     fun renderThumbnail(bitmap: Bitmap?): Bitmap? {

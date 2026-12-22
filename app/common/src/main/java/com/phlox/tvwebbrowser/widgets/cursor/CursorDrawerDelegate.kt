@@ -125,8 +125,7 @@ class CursorDrawerDelegate(val context: Context, val surface: View, private val 
         if (pointerMode == PointerMode.MOUSE) {
             pressPending = true
             // A mouse hovers where it presses. The cursor may not have moved since the page loaded,
-            // and a long press needs the page to know the element under it well before the menu
-            // asks (WebView finds the link of the menu from the last hovered element).
+            // so the page is told where it is before the press.
             pointer.move(cursorPosition.x, cursorPosition.y, false)
         } else {
             pressPoint.set(cursorPosition)
