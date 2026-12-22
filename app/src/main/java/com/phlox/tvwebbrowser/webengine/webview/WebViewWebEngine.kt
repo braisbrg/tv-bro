@@ -377,6 +377,8 @@ class WebViewWebEngine(val tab: BrowserTab) : WebEngine, VirtualCursorSupport, S
         (cursorLayout.parent as? ViewGroup)?.removeView(cursorLayout)
         parent.removeAllViews()
         parent.addView(cursorLayout)
+        //at start, or with the view that had it just removed, nothing has the focus: the first key would only give it
+        if (parent.rootView.findFocus() == null) webView?.requestFocus()
         onResume()
     }
 
